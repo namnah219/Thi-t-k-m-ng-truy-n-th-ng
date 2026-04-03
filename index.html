@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Hệ thống đặt vé</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+}
+
+.logo {
+    font-size: 1.7rem;
+    font-weight: bold;
+}
+
+nav a {
+    margin-left: 25px;
+    text-decoration: none;
+    color: white;
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: #ffd369;
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    margin-bottom: 25px;
+    opacity: 0.9;
+}
+
+/* SEARCH */
+.search-box {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.search-box input {
+    padding: 12px;
+    width: 260px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+}
+
+.search-box button {
+    padding: 12px 20px;
+    border: none;
+    background: linear-gradient(45deg, #ff7a18, #ffb347);
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.search-box button:hover {
+    transform: scale(1.05);
+}
+
+#result {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* EVENTS */
+.events {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.events h2 {
+    margin-bottom: 30px;
+    font-size: 2rem;
+}
+
+.event-list {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+/* CARD */
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 25px;
+    border-radius: 20px;
+    width: 260px;
+    backdrop-filter: blur(12px);
+    transition: 0.4s;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.card:hover {
+    transform: translateY(-12px) scale(1.05);
+}
+
+.card button {
+    margin-top: 15px;
+    padding: 10px;
+    width: 100%;
+    border: none;
+    background: linear-gradient(45deg, #ff7a18, #ffb347);
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* FEATURES */
+.features {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.feature-list {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.feature {
+    background: rgba(255,255,255,0.1);
+    padding: 25px;
+    border-radius: 15px;
+    width: 220px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.feature:hover {
+    transform: translateY(-10px);
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(0,0,0,0.3);
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎫 Ticket System</div>
+    <nav>
+        <a href="#">Trang chủ</a>
+        <a href="#">Sự kiện</a>
+        <a href="#">Liên hệ</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>🎫Hệ thống đặt vé thông minh</h1>
+    <p>Đặt vé nhanh chóng – tiện lợi – chính xác</p>
+
+<div class="search-box">
+    <input type="text" id="searchID" placeholder="Nhập ID vé">
+    <button onclick="searchTicket()">Tìm kiếm</button>
+</div>
+
+<p id="result"></p>
+
+</section>
+
+<section class="events">
+    <h2>Sự kiện nổi bật</h2>
+
+<div class="event-list">
+
+    <div class="card">
+        <h3>🎤 Concert Sơn Tùng</h3>
+        <p>20/04/2026</p>
+        <button onclick="goToStadium('SonTung')">Đặt vé</button>
+    </div>
+
+    <div class="card">
+        <h3>🎧 Rap Việt</h3>
+        <p>25/04/2026</p>
+        <button onclick="goToStadium('RapViet')">Đặt vé</button>
+    </div>
+
+    <div class="card">
+        <h3>🎵 EDM Festival</h3>
+        <p>30/04/2026</p>
+        <button onclick="goToStadium('EDM')">Đặt vé</button>
+    </div>
+
+</div>
+
+</section>
+
+<section class="features">
+    <h2>Tại sao chọn chúng tôi?</h2>
+
+<div class="feature-list">
+    <div class="feature">
+        <h3>⚡ Nhanh</h3>
+        <p>Đặt vé trong vài giây</p>
+    </div>
+
+    <div class="feature">
+        <h3>🔒 An toàn</h3>
+        <p>Bảo mật thông tin</p>
+    </div>
+
+    <div class="feature">
+        <h3>📱 Tiện lợi</h3>
+        <p>Dùng trên mọi thiết bị</p>
+    </div>
+</div>
+
+</section>
+
+<footer>
+    <p>© 2026 - Hệ thống đặt vé tiện lợi 😎</p>
+</footer>
+
+<script>
+function goToStadium(event){
+    localStorage.setItem("event", event);
+    window.location.href = "../1.2_Sân vận động/stadium.html";
+}
+
+function searchTicket(){
+    let id = document.getElementById("searchID").value;
+    let result = document.getElementById("result");
+
+    let savedID = localStorage.getItem("ticketID");
+
+    if(id === savedID){
+        result.innerHTML = "✅ Vé hợp lệ!";
+        result.style.color = "lightgreen";
+    } else {
+        result.innerHTML = "❌ Không tìm thấy vé!";
+        result.style.color = "red";
+    }
+}
+</script>
+
+</body>
+</html>
